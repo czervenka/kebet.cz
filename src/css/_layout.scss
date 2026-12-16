@@ -62,3 +62,9 @@ main {
   font-size: 17px;
   color: t.$muted;
 }
+
+// Current section in the main nav: plain bold text, not a link.
+.nav-current {
+  color: t.$ink;
+  font-weight: 700;
+}
