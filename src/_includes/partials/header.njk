@@ -12,7 +12,7 @@
 </header>
 <script>
 // Scroll-spy: the section in view becomes bold text instead of a link.
-(function () {
+document.addEventListener('DOMContentLoaded', function () {
   var items = Array.prototype.slice.call(document.querySelectorAll('[data-nav]')).filter(function (li) {
     return document.getElementById(li.getAttribute('data-nav'));
   });
@@ -35,5 +35,5 @@
   addEventListener('scroll', update, { passive: true });
   addEventListener('resize', update);
   update();
-})();
+});
 </script>
