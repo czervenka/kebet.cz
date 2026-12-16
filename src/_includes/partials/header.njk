@@ -6,25 +6,27 @@
       {%- if collections.posts.length %}
       <li data-nav="writing"><a href="/#writing">Writing</a><span class="nav-current" aria-current="location" hidden>Writing</span></li>
       {%- endif %}
-      <li data-nav="contact"><a href="#contact">Contact</a><span class="nav-current" aria-current="location" hidden>Contact</span></li>
+      <li data-contact><a href="#contact">Contact</a></li>
     </ul>
   </nav>
 </header>
 <script>
 // Scroll-spy: the section in view becomes bold text instead of a link.
+// The Contact item is hidden while the contacts (footer) are on screen.
 document.addEventListener('DOMContentLoaded', function () {
   var items = Array.prototype.slice.call(document.querySelectorAll('[data-nav]')).filter(function (li) {
     return document.getElementById(li.getAttribute('data-nav'));
   });
-  if (!items.length) return;
+  var contactLi = document.querySelector('[data-contact]');
+  var contact = document.getElementById('contact');
   var current = null;
   function update() {
     var line = window.innerHeight * 0.35, active = null;
     items.forEach(function (li) {
       if (document.getElementById(li.getAttribute('data-nav')).getBoundingClientRect().top <= line) active = li;
     });
-    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) active = items[items.length - 1];
-    if (active === current) return;
+    if (contactLi && contact) contactLi.hidden = contact.getBoundingClientRect().top < window.innerHeight;
+    if (!items.length || active === current) return;
     current = active;
     items.forEach(function (li) {
       var on = li === active;
