@@ -1,0 +1,8 @@
+<footer id="contact" class="site-footer">
+  <ul class="inline-list">
+    {%- for link in site.links %}
+    <li><a href="{{ link.href }}">{{ link.label }}</a></li>
+    {%- endfor %}
+    <li>{{ site.location }}</li>
+  </ul>
+</footer>

@@ -1,0 +1,64 @@
+@use "tokens" as t;
+
+.page {
+  max-width: t.$measure;
+  margin: 0 auto;
+  padding: 40px 32px 72px;
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+
+  @media (max-width: 600px) {
+    padding: 24px 20px 56px;
+    gap: 36px;
+  }
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+
+  @media (max-width: 600px) {
+    gap: 36px;
+  }
+}
+
+// Horizontal list of links (nav, footer). Links stay inline, so the
+// underline formula in _links.scss applies everywhere.
+.inline-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li + li {
+    margin-top: 0;
+  }
+
+  @media (max-width: 600px) {
+    gap: 0 18px;
+  }
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 16px;
+  color: t.$muted;
+
+  &__path {
+    color: inherit;
+    background-image: none;
+    text-shadow: none;
+  }
+}
+
+.site-footer {
+  font-size: 17px;
+  color: t.$muted;
+}

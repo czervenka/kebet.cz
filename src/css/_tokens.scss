@@ -1,0 +1,29 @@
+// Design tokens — the one place to tune the look.
+
+// Colours
+$paper: #f4f1ec;          // background (and the colour of the underline gap)
+$paper-stripe: #f0ede8;   // every other 2 px stripe
+$ink: #1f1f1c;            // text
+$ink-strong: #000000;     // link hover
+$muted: #5c5b55;          // labels, meta
+$marker: #8a887f;         // list bullets
+$rule: #d9d6cc;           // thin dividers
+$accent: #b4532a;         // badge, underline tint
+
+// Type
+$font-serif: "Crimson Pro", Georgia, "Times New Roman", serif;
+$size-base: 21px;
+$size-base-phone: 18px;
+$line-height: 1.55;
+$measure: 680px;          // max width of the text column
+
+// Underline — values are in em, so they scale with the text.
+// Measured from the baseline downwards; tuned by eye on the design.
+$underline-thickness: max(1px, 0.06em);
+$underline-bottom: 0.169em;       // bottom edge of the line, below the baseline
+$underline-gap: 0.12em;           // horizontal gap around descenders
+$underline-tint: 60%;             // accent strength of the resting underline
+
+// Crimson Pro font metric: typo descender = 220/1024 em. Needed to place a
+// background-drawn underline relative to the baseline on inline elements.
+$font-descent: 0.2148em;

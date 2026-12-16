@@ -1,0 +1,71 @@
+@use "tokens" as t;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --accent: #{t.$accent};
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  color: t.$ink;
+  background-color: t.$paper;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    t.$paper 0,
+    t.$paper 2px,
+    t.$paper-stripe 2px,
+    t.$paper-stripe 4px
+  );
+  font-family: t.$font-serif;
+  font-size: t.$size-base;
+  line-height: t.$line-height;
+  font-kerning: normal;
+  font-variant-ligatures: common-ligatures;
+  font-variant-numeric: oldstyle-nums proportional-nums;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  hanging-punctuation: first allow-end;
+
+  @media (max-width: 600px) {
+    font-size: t.$size-base-phone;
+  }
+}
+
+h1,
+h2 {
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: lining-nums;
+}
+
+h1 {
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
+  hyphens: auto;
+}
+
+ul {
+  margin: 0;
+  padding-left: 22px;
+}
+
+li + li {
+  margin-top: 0.35em;
+}
+
+li::marker {
+  color: t.$marker;
+}

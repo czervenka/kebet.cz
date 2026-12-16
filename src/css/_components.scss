@@ -1,0 +1,161 @@
+@use "tokens" as t;
+
+// Intro
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+
+  h1 {
+    font-size: 60px;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+
+    @media (max-width: 600px) {
+      font-size: 40px;
+    }
+  }
+}
+
+.lead {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.4;
+
+  @media (max-width: 600px) {
+    font-size: 20px;
+  }
+}
+
+// Changelog
+.changelog {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+
+  @media (max-width: 600px) {
+    gap: 28px;
+  }
+}
+
+.release {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  & + & {
+    padding-top: 28px;
+    border-top: 1px solid t.$rule;
+  }
+
+  &__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 14px;
+
+    h2 {
+      font-size: 24px;
+
+      @media (max-width: 600px) {
+        font-size: 21px;
+      }
+    }
+  }
+
+  &__meta {
+    font-size: 16px;
+    color: t.$muted;
+  }
+}
+
+.badge {
+  font-size: 14px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: var(--accent);
+  color: #ffffff;
+}
+
+// Writing
+.section-label {
+  margin: 0 0 6px;
+  font-size: 17px;
+  color: t.$muted;
+}
+
+.writing {
+  padding-top: 28px;
+  border-top: 2px solid t.$ink;
+
+  &__list {
+    padding: 0;
+    list-style: none;
+
+    li + li {
+      margin-top: 8px;
+    }
+  }
+}
+
+// Post page
+.post {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+
+  &__header {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    h1 {
+      font-size: 48px;
+      line-height: 1.1;
+
+      @media (max-width: 600px) {
+        font-size: 34px;
+      }
+    }
+  }
+
+  &__meta {
+    margin: 0;
+    font-size: 16px;
+    color: t.$muted;
+  }
+}
+
+.prose {
+  > * {
+    margin: 0;
+  }
+
+  > * + * {
+    margin-top: 1em;
+  }
+
+  h2 {
+    margin-top: 1.6em;
+    font-size: 28px;
+  }
+
+  blockquote {
+    padding-left: 18px;
+    border-left: 2px solid t.$rule;
+    color: t.$muted;
+  }
+
+  pre,
+  code {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.8em;
+  }
+
+  pre {
+    overflow-x: auto;
+    padding: 14px 16px;
+    border-radius: 4px;
+    background: rgba(31, 31, 28, 0.06);
+  }
+}

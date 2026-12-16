@@ -1,0 +1,6 @@
+# pnpm settings (pnpm 11+ reads them from this file, not from package.json).
+allowBuilds:
+  # Optional dependency of `sass`, used only by the `sass --watch` CLI.
+  # Eleventy compiles and watches the Sass here, and the package ships
+  # prebuilt binaries anyway; its install script only builds from source.
+  "@parcel/watcher": false

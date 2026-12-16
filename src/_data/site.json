@@ -1,0 +1,12 @@
+{
+  "title": "Kebet's Homepage",
+  "description": "IT veteran based in Prague.",
+  "url": "https://kebet.cz.github.io",
+  "lang": "en",
+  "author": "Kebet",
+  "location": "Prague, CZ",
+  "intro": "All notable changes to this developer are documented here. The format is loosely based on <em>Keep a Changelog</em>; versioning follows decades, not semver.",
+  "links": [
+    { "label": "GitHub", "href": "https://github.com/czervenka" }
+  ]
+}

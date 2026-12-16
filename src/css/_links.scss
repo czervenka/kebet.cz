@@ -1,0 +1,51 @@
+// Link underline with a horizontal gap around descenders (g, p, y, j, q).
+//
+// Native `text-decoration` + `text-decoration-skip-ink` breaks the line at
+// descenders, but the size of that gap is chosen by the browser. To control
+// it, the line is drawn as a background image and every glyph casts a row of
+// horizontal text-shadows in the background colour, which cut the line next
+// to descenders. The technique comes from Medium's "Crafting link underlines".
+//
+// Limitation: the shadow is one solid colour, so it must match what is behind
+// the link. Pass `$bg` when a link sits on another background.
+@use "sass:list";
+@use "sass:math";
+@use "tokens" as t;
+
+@function gap-shadows($gap, $color, $steps: 8) {
+  $shadows: ();
+  @for $i from 1 through $steps {
+    $x: math.div($gap * $i, $steps);
+    $shadows: list.append($shadows, $x 0 $color, $separator: comma);
+    $shadows: list.append($shadows, (-$x) 0 $color, $separator: comma);
+  }
+  @return $shadows;
+}
+
+@mixin underline($bg: t.$paper) {
+  --underline: color-mix(in srgb, var(--accent) #{t.$underline-tint}, transparent);
+  color: t.$ink;
+  text-decoration: none;
+  background-image: linear-gradient(var(--underline), var(--underline));
+  background-repeat: no-repeat;
+  background-size: 100% t.$underline-thickness;
+  // An inline box's background covers the font's content area, whose bottom
+  // sits $font-descent below the baseline.
+  background-position: 0 calc(100% - #{t.$font-descent - t.$underline-bottom});
+  text-shadow: gap-shadows(t.$underline-gap, $bg);
+
+  &:hover {
+    color: t.$ink-strong;
+    --underline: var(--accent);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+}
+
+a {
+  @include underline;
+}
