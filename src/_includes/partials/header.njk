@@ -2,11 +2,38 @@
   <a class="site-header__path" href="/">~/kebet/CHANGELOG.md</a>
   <nav aria-label="Main">
     <ul class="inline-list">
-      <li><a href="/#log">Log</a></li>
+      <li data-nav="log"><a href="/#log">Log</a><span class="nav-current" aria-current="location" hidden>Log</span></li>
       {%- if collections.posts.length %}
-      <li><a href="/#writing">Writing</a></li>
+      <li data-nav="writing"><a href="/#writing">Writing</a><span class="nav-current" aria-current="location" hidden>Writing</span></li>
       {%- endif %}
-      <li><a href="#contact">Contact</a></li>
+      <li data-nav="contact"><a href="#contact">Contact</a><span class="nav-current" aria-current="location" hidden>Contact</span></li>
     </ul>
   </nav>
 </header>
+<script>
+// Scroll-spy: the section in view becomes bold text instead of a link.
+(function () {
+  var items = Array.prototype.slice.call(document.querySelectorAll('[data-nav]')).filter(function (li) {
+    return document.getElementById(li.getAttribute('data-nav'));
+  });
+  if (!items.length) return;
+  var current = null;
+  function update() {
+    var line = window.innerHeight * 0.35, active = null;
+    items.forEach(function (li) {
+      if (document.getElementById(li.getAttribute('data-nav')).getBoundingClientRect().top <= line) active = li;
+    });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) active = items[items.length - 1];
+    if (active === current) return;
+    current = active;
+    items.forEach(function (li) {
+      var on = li === active;
+      li.querySelector('a').hidden = on;
+      li.querySelector('.nav-current').hidden = !on;
+    });
+  }
+  addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', update);
+  update();
+})();
+</script>
